@@ -1,0 +1,359 @@
+{
+  "groups": [
+    {
+      "name": "Alimentação",
+      "image": "./assets/images/groups/group-01.webp",
+      "categories": ["Restaurantes"],
+      "categoryImages": { "Restaurantes": "./assets/images/categories/category-01.webp" }
+    },
+    {
+      "name": "Artesanatos",
+      "image": "./assets/images/groups/group-02.webp",
+      "categories": ["Acessórios artesanais"],
+      "categoryImages": { "Acessórios artesanais": "./assets/images/categories/category-02.webp" }
+    },
+    {
+      "name": "Automóveis",
+      "image": "./assets/images/groups/group-03.webp",
+      "categories": ["Estética Automotiva"],
+      "categoryImages": { "Estética Automotiva": "./assets/images/categories/category-03.webp" }
+    },
+    {
+      "name": "Cuidados femininos",
+      "image": "./assets/images/groups/group-04.webp",
+      "categories": ["Esteticista", "Manicure", "Nail Designer", "Salão de Beleza"],
+      "categoryImages": {
+        "Esteticista": "./assets/images/categories/category-04.webp",
+        "Manicure": "./assets/images/categories/category-05.webp",
+        "Nail Designer": "./assets/images/categories/category-06.webp",
+        "Salão de Beleza": "./assets/images/categories/category-07.webp"
+      }
+    },
+    {
+      "name": "Cuidados masculinos",
+      "image": "./assets/images/groups/group-05.webp",
+      "categories": ["Barbearia"],
+      "categoryImages": { "Barbearia": "./assets/images/categories/category-08.webp" }
+    },
+    {
+      "name": "Educação",
+      "image": "./assets/images/groups/group-06.webp",
+      "categories": [],
+      "directProducts": [
+        {
+          "name": "Ainda não há parceiro cadastrado",
+          "description": "Se você é assinante NextGo Saúde, acesse o Clube de Descontos.",
+          "supplier": "Clube de Descontos",
+          "image": "./assets/images/products/product-01.webp",
+          "button": "Ver descontos",
+          "url": "https://clubecerto.com.br/acesso?utm_cc=acessodireto&ent=nextgo584"
+        }
+      ]
+    },
+    {
+      "name": "Eletrônicos",
+      "image": "./assets/images/groups/group-07.webp",
+      "categories": [],
+      "directProducts": [
+        {
+          "name": "Ainda não há parceiro cadastrado",
+          "description": "Se você é assinante NextGo Saúde, acesse o Clube de Descontos.",
+          "supplier": "Clube de Descontos",
+          "image": "./assets/images/products/product-01.webp",
+          "button": "Ver descontos",
+          "url": "https://clubecerto.com.br/acesso?utm_cc=acessodireto&ent=nextgo584"
+        }
+      ]
+    },
+    {
+      "name": "Imóveis",
+      "image": "./assets/images/groups/group-08.webp",
+      "categories": [],
+      "directProducts": [
+        {
+          "name": "Ainda não há parceiro cadastrado",
+          "description": "Se você é assinante NextGo Saúde, acesse o Clube de Descontos.",
+          "supplier": "Clube de Descontos",
+          "image": "./assets/images/products/product-01.webp",
+          "button": "Ver descontos",
+          "url": "https://clubecerto.com.br/acesso?utm_cc=acessodireto&ent=nextgo584"
+        }
+      ]
+    },
+    {
+      "name": "Lazer",
+      "image": "./assets/images/groups/group-09.webp",
+      "categories": ["Aluguel de Brinquedos", "Aluguel de Quadras", "Bartender"],
+      "categoryImages": {
+        "Aluguel de Brinquedos": "./assets/images/categories/category-09.webp",
+        "Aluguel de Quadras": "./assets/images/categories/category-10.webp",
+        "Bartender": "./assets/images/categories/category-11.webp"
+      }
+    },
+    {
+      "name": "Prestação de serviços",
+      "image": "./assets/images/groups/group-10.webp",
+      "categories": ["Colônia de Pescadores", "Painel de Led"],
+      "categoryImages": {
+        "Colônia de Pescadores": "./assets/images/categories/category-12.webp",
+        "Painel de Led": "./assets/images/categories/category-13.webp"
+      }
+    },
+    {
+      "name": "Saúde e bem-estar",
+      "image": "./assets/images/groups/group-11.webp",
+      "categories": ["Ritbox", "Telemedicina"],
+      "categoryImages": {
+        "Ritbox": "./assets/images/categories/category-14.webp",
+        "Telemedicina": "./assets/images/categories/category-15.webp"
+      },
+      "directProducts": [
+        {
+          "name": "Portal de atendimentos Nextgo Saúde e Assistência Funerária",
+          "supplier": "NextGo Saúde",
+          "category": "Telemedicina",
+          "image": "./assets/images/products/product-02.webp",
+          "description": "Acesse o portal Nextgo Saúde e Assistência Funerária para consultar seus atendimentos.",
+          "button": "Consulte Agora",
+          "url": "https://app.nextgosaude.com.br/login"
+        },
+        {
+          "name": "Assine o Nextgo Saúde",
+          "supplier": "NextGo Saúde",
+          "category": "Telemedicina",
+          "image": "./assets/images/products/product-03.webp",
+          "description": "Conheça os planos do Nextgo Saúde.",
+          "button": "Confira nossos planos!",
+          "url": "https://telemedicina.guiapanorama.com.br"
+        }
+      ]
+    },
+    {
+      "name": "Turismo",
+      "image": "./assets/images/groups/group-12.webp",
+      "categories": [],
+      "directProducts": [
+        {
+          "name": "Ainda não há parceiro cadastrado",
+          "description": "Se você é assinante NextGo Saúde, acesse o Clube de Descontos.",
+          "supplier": "Clube de Descontos",
+          "image": "./assets/images/products/product-01.webp",
+          "button": "Ver descontos",
+          "url": "https://clubecerto.com.br/acesso?utm_cc=acessodireto&ent=nextgo584"
+        }
+      ]
+    },
+    {
+      "name": "Vestuário",
+      "image": "./assets/images/groups/group-13.webp",
+      "categories": ["Costureira"],
+      "categoryImages": { "Costureira": "./assets/images/categories/category-16.webp" }
+    },
+    {
+      "name": "Assinatura",
+      "image": "./assets/images/groups/group-14.webp",
+      "categories": ["ERP", "NextGo System", "Panfletagem", "Seja Membro"],
+      "categoryImages": {
+        "ERP": "./assets/images/categories/category-17.webp",
+        "NextGo System": "./assets/images/categories/category-18.webp",
+        "Panfletagem": "./assets/images/categories/category-19.webp",
+        "Seja Membro": "./assets/images/categories/category-20.webp"
+      },
+      "directProducts": [
+        {
+          "name": "Sua empresa está preparada para as novas regras fiscais?",
+          "supplier": "Digisat",
+          "category": "ERP",
+          "image": "./assets/images/products/product-04.webp",
+          "description": "Soluções para conformidade fiscal, controle de estoque e gestão integrada, ajudando sua empresa a cumprir exigências e simplificar processos.",
+          "button": "Saiba Mais",
+          "url": "https://revendadigisat.guiapanorama.com.br/"
+        },
+        {
+          "name": "Faça Parte da Nossa Comunidade!",
+          "supplier": "Guia Panorama",
+          "category": "Seja Membro",
+          "image": "./assets/images/products/product-05.webp",
+          "description": "Assine o Guia Panorama e divulgue sua empresa com uma vitrine digital, página personalizada e ferramentas para se conectar com clientes.",
+          "button": "Ver planos",
+          "url": "https://assinatura.guiapanorama.com.br"
+        },
+        {
+          "name": "Panfletagem Digital",
+          "supplier": "Guia Panorama",
+          "category": "Panfletagem",
+          "image": "./assets/images/products/product-06.webp",
+          "description": "Divulgação no Facebook e Instagram, com criação de arte, configuração da campanha, verba de anúncio e público personalizado.",
+          "button": "Saiba Mais",
+          "url": "https://panfletagemdigital.guiapanorama.com.br"
+        },
+        {
+          "name": "Cards Digitais (Site Mobile)",
+          "supplier": "NextGo System",
+          "category": "NextGo System",
+          "image": "./assets/images/products/product-07.webp",
+          "description": "Card digital com subdomínio por pagamento único, sem mensalidades, conforme as funcionalidades adquiridas.",
+          "button": "Saiba Mais",
+          "url": "https://lojaonline.guiapanorama.com.br"
+        },
+        {
+          "name": "Automatize Soluções Digitais",
+          "supplier": "Automatize Soluções Digitais",
+          "category": "NextGo System",
+          "image": "./assets/images/products/product-08.webp",
+          "description": "Sistemas e soluções digitais desenvolvidos para atender às necessidades do mercado com praticidade e inovação.",
+          "button": "Saiba Mais",
+          "url": "https://nextgosystem.guiapanorama.com.br"
+        }
+      ]
+    },
+    {
+      "name": "Clube de Descontos",
+      "image": "./assets/images/groups/group-15.webp",
+      "categories": [],
+      "directProducts": [
+        {
+          "name": "Clube de Descontos",
+          "supplier": "Clube de Descontos",
+          "image": "./assets/images/products/product-09.webp",
+          "description": "Explore ofertas e serviços exclusivos e aproveite as vantagens disponíveis para assinantes do Nextgo Saúde.",
+          "button": "Ver descontos",
+          "url": "https://clubecerto.com.br/acesso?utm_cc=acessodireto&ent=nextgo584"
+        }
+      ]
+    }
+  ],
+  "companies": [
+    {
+      "name": "Bom de Garfo",
+      "group": "Alimentação",
+      "category": "Restaurantes",
+      "location": "São Paulo, SP",
+      "image": "./assets/images/companies/company-01.webp",
+      "url": "https://bomdegarfo.obamenu.com"
+    },
+    {
+      "name": "Matos Bar",
+      "group": "Alimentação",
+      "category": "Restaurantes",
+      "location": "São Paulo, SP",
+      "image": "./assets/images/companies/company-02.webp",
+      "url": "https://matosbar.obamenu.com"
+    },
+    {
+      "name": "Sandálias Bordadas",
+      "group": "Artesanatos",
+      "category": "Acessórios artesanais",
+      "location": "Panorama, SP",
+      "image": "./assets/images/companies/company-03.webp",
+      "url": "https://sandalhasbordadas.smallbio.com.br"
+    },
+    {
+      "name": "Barbearia Barak",
+      "group": "Cuidados masculinos",
+      "category": "Barbearia",
+      "additionalPlacements": [
+        { "group": "Automóveis", "category": "Estética Automotiva" }
+      ],
+      "location": "Caruaru, PE",
+      "image": "./assets/images/companies/company-04.webp",
+      "url": "https://barbeariabarak.jareservei.com"
+    },
+    {
+      "name": "Fernanda Estética",
+      "group": "Cuidados femininos",
+      "category": "Esteticista",
+      "location": "Frutal, MG",
+      "image": "./assets/images/companies/company-05.webp",
+      "url": "https://esteticistafernandaf.smallbio.com.br"
+    },
+    {
+      "name": "Drena Flow",
+      "group": "Cuidados femininos",
+      "category": "Esteticista",
+      "location": "Jardinópolis, SP",
+      "image": "./assets/images/companies/company-06.webp",
+      "url": "https://drenaflow.smallbio.com.br"
+    },
+    {
+      "name": "Fabrícia Coutinho",
+      "group": "Cuidados femininos",
+      "category": "Manicure",
+      "location": "Panorama, SP",
+      "image": "./assets/images/companies/company-07.webp",
+      "url": "https://fabriciacoutinho.smallbio.com.br"
+    },
+    {
+      "name": "Nex Hair Fashion",
+      "group": "Cuidados femininos",
+      "category": "Salão de Beleza",
+      "location": "Panorama, SP",
+      "image": "./assets/images/companies/company-08.webp",
+      "url": "https://nexhairfashion-panorama.nextgocard.com"
+    },
+    {
+      "name": "Vargas Barber Shop",
+      "group": "Cuidados masculinos",
+      "category": "Barbearia",
+      "location": "Dourados, MS",
+      "image": "./assets/images/companies/company-09.webp",
+      "url": "https://vargasbarbershop.smallpage.com.br"
+    },
+    {
+      "name": "Barbearia Vargas",
+      "group": "Cuidados masculinos",
+      "category": "Barbearia",
+      "location": "Dourados, MS",
+      "image": "./assets/images/companies/company-10.webp",
+      "url": "https://barbeariavargas.nextgocard.com"
+    },
+    {
+      "name": "Payllon Barbearia",
+      "group": "Cuidados masculinos",
+      "category": "Barbearia",
+      "location": "Gurupi, TO",
+      "image": "./assets/images/companies/company-11.webp",
+      "url": "https://payllonbarbearia.smallbio.com.br"
+    },
+    {
+      "name": "Adoleta Brinquedos",
+      "group": "Lazer",
+      "category": "Aluguel de Brinquedos",
+      "location": "Passo Fundo, RS",
+      "image": "./assets/images/companies/company-12.webp",
+      "url": "https://adoletabrinquedos.smallbio.com.br"
+    },
+    {
+      "name": "Cellebration MKT Empresarial",
+      "group": "Prestação de serviços",
+      "category": "Painel de Led",
+      "location": "Araçuaí, MG",
+      "image": "./assets/images/companies/company-13.webp",
+      "url": "https://cellebrationentertenimento.smallpage.com.br"
+    },
+    {
+      "name": "Treinadora Lívia Almeida",
+      "group": "Saúde e bem-estar",
+      "category": "Ritbox",
+      "location": "Araçuaí, MG",
+      "image": "./assets/images/companies/company-14.webp",
+      "url": "https://treinadoralivialmeida.smallpage.com.br"
+    },
+    {
+      "name": "Colônia de Pescadores José Moreira",
+      "group": "Prestação de serviços",
+      "category": "Colônia de Pescadores",
+      "location": "Panorama, SP",
+      "image": "./assets/images/companies/company-15.webp",
+      "url": "https://coloniadepescadoresjosemore.pageinfo.co"
+    },
+    {
+      "name": "Cida Costureira",
+      "group": "Vestuário",
+      "category": "Costureira",
+      "location": "Panorama, SP",
+      "image": "./assets/images/companies/company-16.webp",
+      "url": "https://cidacostureira.smallbio.com.br"
+    }
+  ]
+}

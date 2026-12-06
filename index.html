@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#176ff5" />
+    <title>Guia Panorama | Empresas e profissionais locais</title>
+    <meta
+      name="description"
+      content="Encontre empresas, profissionais e serviços cadastrados no Guia Panorama."
+    />
+    <link rel="canonical" href="https://guiapanorama.com.br/" />
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="./" aria-label="Guia Panorama, página inicial">
+          <img class="brand-logo" src="./assets/logo.webp" alt="" />
+          <span>
+            <strong>Guia Panorama</strong>
+            <small>Negócios locais</small>
+          </span>
+        </a>
+        <nav class="header-actions" aria-label="Navegação principal">
+          <details class="subscriber-menu">
+            <summary class="button button-small header-nav-item">
+              Assinantes
+            </summary>
+            <ul class="dropdown-menu">
+              <li><a href="https://nextgoagenda.com/signin">NextGo Agenda</a></li>
+              <li><a href="https://nextgoevents.com/signin">NextGo Events</a></li>
+              <li><a href="https://nextgoforms.com/signin">NextGo Forms</a></li>
+              <li><a href="https://conta.nextgomarketing.com/signin">NextGo Leads</a></li>
+              <li><a href="https://novo.nextgoorders.com/login">NextGo Orders</a></li>
+              <li><a href="https://app.nextgopay.com/">NextGo Pay</a></li>
+              <li><a href="https://painel.waclientes.com.br/login.php">NextGo Zap</a></li>
+              <li><a href="https://refidim.com.br/login">Refidim</a></li>
+            </ul>
+          </details>
+          <a
+            class="button button-small"
+            href="https://nextgoforms.com/w/1bc2a988-d594-436f-b195-49f1869aa672"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Cadastrar empresa
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <span class="eyebrow">Encontre o que precisa perto de você</span>
+            <h1>Empresas locais em um só lugar</h1>
+            <p>
+              Pesquise profissionais, lojas e serviços e acesse diretamente a
+              página de cada parceiro cadastrado no Guia Panorama.
+            </p>
+
+            <form class="directory-search" id="directory-search" role="search">
+              <label class="sr-only" for="search-input">Buscar empresa</label>
+              <input
+                id="search-input"
+                name="q"
+                type="search"
+                placeholder="Nome, cidade ou categoria"
+                autocomplete="off"
+              />
+              <button type="submit">Buscar</button>
+            </form>
+
+            <div class="hero-meta" aria-label="Informações do guia">
+              <span
+                ><strong id="company-count">0</strong> empresas
+                cadastradas</span
+              >
+              <span>Clientes do Guia Panorama</span>
+            </div>
+          </div>
+
+          <aside class="promotion" aria-label="Promoção de cadastro">
+            <span class="promotion-label">Oferta por tempo limitado</span>
+            <h2>Setup grátis para sua empresa</h2>
+            <p>Garanta presença digital com perfil personalizado no guia.</p>
+            <div class="countdown" id="countdown" aria-live="polite">
+              <div>
+                <strong id="countdown-days">00</strong><span>dias</span>
+              </div>
+              <div>
+                <strong id="countdown-hours">00</strong><span>horas</span>
+              </div>
+              <div>
+                <strong id="countdown-minutes">00</strong><span>minutos</span>
+              </div>
+            </div>
+            <a class="button button-light" href="#cadastro"
+              >Quero meu setup grátis</a
+            >
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="categorias">
+        <div class="container">
+          <div class="section-heading taxonomy-heading">
+            <div>
+              <span class="eyebrow">Navegue pelo guia</span>
+              <h2 id="taxonomy-title">Grupos de negócios</h2>
+            </div>
+            <div class="taxonomy-actions">
+              <div class="group-scroll-controls" id="group-scroll-controls">
+                <button
+                  class="group-scroll-button"
+                  id="group-scroll-prev"
+                  type="button"
+                  aria-label="Grupos anteriores"
+                  aria-controls="group-grid"
+                  disabled
+                >
+                  <span aria-hidden="true">←</span>
+                </button>
+                <button
+                  class="group-scroll-button"
+                  id="group-scroll-next"
+                  type="button"
+                  aria-label="Próximos grupos"
+                  aria-controls="group-grid"
+                  disabled
+                >
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+              <button class="text-button" id="back-to-groups" type="button" hidden>
+                ← Todos os grupos
+              </button>
+            </div>
+          </div>
+          <div
+            class="group-grid"
+            id="group-grid"
+            role="region"
+            aria-label="Grupos de negócios"
+            tabindex="0"
+          ></div>
+          <div class="group-detail" id="group-detail" hidden>
+            <div
+              class="group-scroll-controls category-scroll-controls"
+              id="category-scroll-controls"
+              hidden
+            >
+              <button
+                class="group-scroll-button"
+                id="category-scroll-prev"
+                type="button"
+                aria-label="Categorias anteriores"
+                aria-controls="category-list"
+                disabled
+              >
+                <span aria-hidden="true">←</span>
+              </button>
+              <button
+                class="group-scroll-button"
+                id="category-scroll-next"
+                type="button"
+                aria-label="Próximas categorias"
+                aria-controls="category-list"
+                disabled
+              >
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div
+              class="category-list"
+              id="category-list"
+              role="region"
+              aria-label="Categorias"
+              tabindex="0"
+            ></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-muted" id="empresas">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">Diretório comercial</span>
+              <h2 id="results-title">Empresas cadastradas</h2>
+            </div>
+            <div class="results-heading-actions">
+              <div
+                class="group-scroll-controls group-results-controls"
+                id="group-results-controls"
+                hidden
+              >
+                <button
+                  class="group-scroll-button"
+                  id="group-results-prev"
+                  type="button"
+                  aria-label="Grupo anterior"
+                  aria-controls="category-list company-grid"
+                >
+                  <span aria-hidden="true">←</span>
+                </button>
+                <button
+                  class="group-scroll-button"
+                  id="group-results-next"
+                  type="button"
+                  aria-label="Próximo grupo"
+                  aria-controls="category-list company-grid"
+                >
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+              <span class="results-count" id="results-count"></span>
+            </div>
+          </div>
+          <div class="company-grid" id="company-grid"></div>
+          <p class="empty-state" id="empty-state" hidden>
+            Nenhum anunciante ou oferta encontrada. Tente outra busca ou categoria.
+          </p>
+          <div
+            class="google-search google-search-inline"
+            id="google-search-panel"
+            hidden
+          >
+            <div>
+              <span class="eyebrow">Não encontrou o que procura?</span>
+              <h2>Pesquise nos resultados locais do Google</h2>
+              <p>
+                Procure a empresa nos resultados locais da Pesquisa Google.
+              </p>
+            </div>
+            <form
+              class="google-search-form"
+              action="https://www.google.com/search"
+              method="get"
+              target="_blank"
+              rel="noopener"
+            >
+              <input type="hidden" name="tbm" value="lcl" />
+              <label class="sr-only" for="google-query">Nome da empresa</label>
+              <input
+                id="google-query"
+                name="q"
+                type="text"
+                placeholder="Digite o nome da empresa"
+                required
+              />
+              <button type="submit">Buscar no Google</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="lead-section" id="cadastro">
+        <div class="container lead-grid">
+          <div>
+            <span class="eyebrow">Para novos parceiros</span>
+            <h2>Cadastre sua empresa e receba seu setup grátis</h2>
+            <ul class="benefit-list">
+              <li>Perfil ativo no guia com página personalizada</li>
+              <li>Sistemas de agendamento para prestadores e serviços</li>
+              <li>Cardápio ou catálogo de produtos</li>
+              <li>Suporte e treinamento completo</li>
+            </ul>
+          </div>
+
+          <form
+            class="lead-form"
+            id="lead-form"
+            method="POST"
+            action="https://api.nextgocard.com.br/submit-form/36775"
+          >
+            <label for="lead-name"
+              >Nome <span aria-hidden="true">*</span></label
+            >
+            <input id="lead-name" name="name.Nome" type="text" required />
+
+            <label for="lead-email"
+              >E-mail <span aria-hidden="true">*</span></label
+            >
+            <input id="lead-email" name="email.E-mail" type="email" required />
+
+            <label for="lead-phone"
+              >WhatsApp <span aria-hidden="true">*</span></label
+            >
+            <input
+              id="lead-phone"
+              name="phone.WhatsApp"
+              type="tel"
+              inputmode="tel"
+              placeholder="(00) 00000-0000"
+              required
+            />
+
+            <button type="submit">Enviar cadastro</button>
+            <p class="form-status" id="form-status" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container footer-inner">
+        <p>
+          © <span id="current-year"></span> Guia Panorama · FC Soluções Digitais
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
