@@ -190,7 +190,7 @@ function renderRecommendationView(view) {
 
 function showFallbackRecommendations(status) {
   return {
-    title: "Conheça as opções NextGo",
+    title: "Conheça nossos Planos de Telemedicina",
     status,
     companies: [],
     products: getFallbackProducts(),
@@ -238,12 +238,12 @@ function showInitialRecommendations() {
             products: [],
           }
         : showFallbackRecommendations(
-            "Não encontramos empresas cadastradas em cidades a até 80 km. Veja estas opções.",
+            "Não encontramos empresas cadastradas proximas a voce. Conheça nossos Planos de Telemedicina.",
           );
     })
     .catch(() => {
       initialRecommendationView = showFallbackRecommendations(
-        "A localização não foi compartilhada ou não pôde ser determinada. Veja estas opções.",
+        "A localização não foi compartilhada ou não pôde ser determinada. Conheça nossos Planos de Telemedicina.",
       );
     })
     .then(() => {
