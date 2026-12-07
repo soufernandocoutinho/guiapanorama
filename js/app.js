@@ -232,8 +232,8 @@ function showInitialRecommendations() {
       const companies = getNearbyCompanies(position);
       initialRecommendationView = companies.length
         ? {
-            title: "Empresas próximas (até 80 km)",
-            status: "Exibindo empresas de cidades a até 80 km de você.",
+            title: "Empresas próximas de você",
+            status: "Exibindo empresas cadastradas em localidades próximas à sua.",
             companies,
             products: [],
           }
