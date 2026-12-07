@@ -24,11 +24,16 @@ const resultsCount = document.querySelector("#results-count");
 const companyCount = document.querySelector("#company-count");
 const taxonomyTitle = document.querySelector("#taxonomy-title");
 const backToGroups = document.querySelector("#back-to-groups");
+const locationStatus = document.querySelector("#location-status");
 const companyClickStorageKey = "guia-panorama:company-clicks:v1";
 const brandLogo = document.querySelector(".brand-logo");
+const localityRadiusKm = 80;
 
 let directory = { groups: [], companies: [] };
 let selectedGroup = null;
+let initialRecommendationView = null;
+let initialLocationRequestStarted = false;
+let isInitialRecommendationView = true;
 
 if (brandLogo.complete && brandLogo.naturalWidth === 0) {
   brandLogo.hidden = true;
@@ -97,9 +102,158 @@ function getMostAccessedCompanies(companies) {
         ? counts[company.url]
         : 0,
     }))
+    .filter(({ count }) => count > 0)
     .sort((first, second) => second.count - first.count || first.index - second.index)
     .slice(0, 3)
     .map(({ company }) => company);
+}
+
+function getVisitorPosition() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) {
+      reject(new Error("Este navegador não oferece acesso à localização."));
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(resolve, reject, {
+      enableHighAccuracy: false,
+      maximumAge: 300000,
+      timeout: 12000,
+    });
+  });
+}
+
+function distanceInKilometers(first, second) {
+  const radians = (degrees) => (degrees * Math.PI) / 180;
+  const latitudeDifference = radians(second.latitude - first.latitude);
+  const longitudeDifference = radians(second.longitude - first.longitude);
+  const firstLatitude = radians(first.latitude);
+  const secondLatitude = radians(second.latitude);
+  const haversine =
+    Math.sin(latitudeDifference / 2) ** 2 +
+    Math.cos(firstLatitude) *
+      Math.cos(secondLatitude) *
+      Math.sin(longitudeDifference / 2) ** 2;
+
+  return 6371 * 2 * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine));
+}
+
+function getNearbyCompanies(position) {
+  const visitor = {
+    latitude: position.coords.latitude,
+    longitude: position.coords.longitude,
+  };
+
+  return directory.companies
+    .map((company, index) => {
+      const coordinates = directory.localityCoordinates[company.location];
+      return coordinates
+        ? {
+            company,
+            index,
+            distance: distanceInKilometers(visitor, coordinates),
+          }
+        : null;
+    })
+    .filter((entry) => entry && entry.distance <= localityRadiusKm)
+    .sort(
+      (first, second) =>
+        first.distance - second.distance || first.index - second.index,
+    )
+    .map(({ company }) => company);
+}
+
+function getFallbackProducts() {
+  const products = directory.groups.flatMap((group) => group.directProducts || []);
+  const nextGoHealthProducts = products.filter(
+    (product) => product.supplier === "NextGo Saúde",
+  );
+  const discountClub = products.find(
+    (product) =>
+      product.supplier === "Clube de Descontos" &&
+      product.name === "Clube de Descontos",
+  );
+
+  if (nextGoHealthProducts.length < 2 || !discountClub) {
+    throw new Error("Não foi possível carregar as ofertas de recomendação.");
+  }
+
+  return [...nextGoHealthProducts.slice(0, 2), discountClub];
+}
+
+function renderRecommendationView(view) {
+  resultsTitle.textContent = view.title;
+  locationStatus.textContent = view.status;
+  locationStatus.hidden = !view.status;
+  renderDirectoryCards(view.companies, view.products);
+}
+
+function showFallbackRecommendations(status) {
+  return {
+    title: "Conheça as opções NextGo",
+    status,
+    companies: [],
+    products: getFallbackProducts(),
+  };
+}
+
+function showInitialRecommendations() {
+  isInitialRecommendationView = true;
+
+  const mostAccessed = getMostAccessedCompanies(directory.companies);
+  if (mostAccessed.length) {
+    renderRecommendationView({
+      title: "Mais acessadas neste navegador",
+      status: "",
+      companies: mostAccessed,
+      products: [],
+    });
+    return;
+  }
+
+  if (initialRecommendationView) {
+    renderRecommendationView(initialRecommendationView);
+    return;
+  }
+
+  resultsTitle.textContent = "Encontrando empresas próximas...";
+  locationStatus.textContent =
+    "Com sua permissão, compararemos sua localização neste dispositivo com as cidades cadastradas. As coordenadas não serão armazenadas.";
+  locationStatus.hidden = false;
+  grid.replaceChildren();
+  emptyState.hidden = true;
+  resultsCount.textContent = "";
+
+  if (initialLocationRequestStarted) return;
+  initialLocationRequestStarted = true;
+
+  getVisitorPosition()
+    .then((position) => {
+      const companies = getNearbyCompanies(position);
+      initialRecommendationView = companies.length
+        ? {
+            title: "Empresas próximas (até 80 km)",
+            status: "Exibindo empresas de cidades a até 80 km de você.",
+            companies,
+            products: [],
+          }
+        : showFallbackRecommendations(
+            "Não encontramos empresas cadastradas em cidades a até 80 km. Veja estas opções.",
+          );
+    })
+    .catch(() => {
+      initialRecommendationView = showFallbackRecommendations(
+        "A localização não foi compartilhada ou não pôde ser determinada. Veja estas opções.",
+      );
+    })
+    .then(() => {
+      if (isInitialRecommendationView) {
+        renderRecommendationView(initialRecommendationView);
+      }
+    })
+    .catch((error) => {
+      console.error("Não foi possível exibir as recomendações iniciais.", error);
+    });
 }
 
 function updateGroupScrollControls() {
@@ -367,6 +521,8 @@ function renderGroups() {
 }
 
 function selectGroup(group) {
+  isInitialRecommendationView = false;
+  locationStatus.hidden = true;
   selectedGroup = group;
   taxonomyTitle.textContent = group.name;
   groupGrid.hidden = true;
@@ -402,6 +558,8 @@ function selectGroup(group) {
 }
 
 function setCategory(category) {
+  isInitialRecommendationView = false;
+  locationStatus.hidden = true;
   toggleGoogleSearch(false);
   document.querySelectorAll(".category-button").forEach((button) => {
     button.classList.toggle("active", button.dataset.category === category);
@@ -440,8 +598,6 @@ async function start() {
 
   companyCount.textContent = String(directory.companies.length);
   renderGroups();
-  resultsTitle.textContent = "Mais acessadas neste navegador";
-  renderDirectoryCards(getMostAccessedCompanies(directory.companies));
 
   groupGrid.addEventListener("click", (event) => {
     const button = event.target.closest("[data-group]");
@@ -480,14 +636,15 @@ async function start() {
     groupDetail.hidden = true;
     backToGroups.hidden = true;
     updateGroupScrollControls();
-    resultsTitle.textContent = "Mais acessadas neste navegador";
     toggleGoogleSearch(false);
-    renderDirectoryCards(getMostAccessedCompanies(directory.companies));
+    showInitialRecommendations();
   });
 
   initSearch({
     companies: directory.companies,
     onResults(companies, query) {
+      isInitialRecommendationView = false;
+      locationStatus.hidden = true;
       selectedGroup = null;
       taxonomyTitle.textContent = "Grupos de negócios";
       groupGrid.hidden = false;
@@ -510,6 +667,7 @@ async function start() {
   initLeadForm();
   document.querySelector("#current-year").textContent =
     String(new Date().getFullYear());
+  showInitialRecommendations();
 }
 
 start();

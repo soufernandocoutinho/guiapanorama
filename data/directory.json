@@ -223,6 +223,17 @@
       ]
     }
   ],
+  "localityCoordinates": {
+    "São Paulo, SP": { "latitude": -23.5505, "longitude": -46.6333 },
+    "Panorama, SP": { "latitude": -21.3546, "longitude": -51.8565 },
+    "Caruaru, PE": { "latitude": -8.2846, "longitude": -35.9699 },
+    "Frutal, MG": { "latitude": -20.0259, "longitude": -48.9408 },
+    "Jardinópolis, SP": { "latitude": -21.0178, "longitude": -47.7599 },
+    "Dourados, MS": { "latitude": -22.2231, "longitude": -54.812 },
+    "Gurupi, TO": { "latitude": -11.7292, "longitude": -49.0686 },
+    "Passo Fundo, RS": { "latitude": -28.2628, "longitude": -52.4068 },
+    "Araçuaí, MG": { "latitude": -16.8525, "longitude": -42.0636 }
+  },
   "companies": [
     {
       "name": "Bom de Garfo",
