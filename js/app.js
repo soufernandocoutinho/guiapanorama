@@ -26,6 +26,7 @@ const taxonomyTitle = document.querySelector("#taxonomy-title");
 const backToGroups = document.querySelector("#back-to-groups");
 const locationStatus = document.querySelector("#location-status");
 const companyClickStorageKey = "guia-panorama:company-clicks:v1";
+const membershipCategory = "Seja Membro";
 const brandLogo = document.querySelector(".brand-logo");
 const localityRadiusKm = 80;
 
@@ -333,6 +334,7 @@ function createImageSlot({ src, alt, label, className }) {
   const fallback = document.createElement("span");
   fallback.className = "image-slot-label";
   fallback.textContent = label;
+  fallback.hidden = Boolean(src);
 
   if (src) {
     const image = document.createElement("img");
@@ -353,7 +355,6 @@ function createImageSlot({ src, alt, label, className }) {
     slot.classList.add("image-slot-placeholder");
   }
 
-  if (!src) fallback.hidden = false;
   slot.append(fallback);
   return slot;
 }
@@ -369,6 +370,22 @@ function companyHasPlacement(company, group, category = null) {
       placement.group === group &&
       (!category || placement.category === category),
   );
+}
+
+function getMembershipProducts() {
+  const membershipGroup = directory.groups.find((group) =>
+    group.categories.includes(membershipCategory),
+  );
+  const products =
+    membershipGroup?.directProducts?.filter(
+      (product) => product.category === membershipCategory,
+    ) || [];
+
+  if (!products.length) {
+    throw new Error("Não foi encontrada uma oferta cadastrada para Seja Membro.");
+  }
+
+  return products;
 }
 
 function createCompanyCard(company, categoryName = company.category) {
@@ -532,7 +549,11 @@ function selectGroup(group) {
   categoryList.replaceChildren();
   categoryList.scrollLeft = 0;
 
-  group.categories.forEach((category) => {
+  const categories = group.categories.length
+    ? group.categories
+    : [membershipCategory];
+
+  categories.forEach((category) => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "category-button";
@@ -540,7 +561,10 @@ function selectGroup(group) {
     button.setAttribute("aria-label", category);
 
     const image = createImageSlot({
-      src: group.categoryImages?.[category],
+      src:
+        group.categoryImages?.[category] ||
+        directory.groups.find((item) => item.categoryImages?.[category])
+          ?.categoryImages?.[category],
       alt: "",
       label: "",
       className: "category-button-media",
@@ -552,9 +576,6 @@ function selectGroup(group) {
 
   updateCategoryScrollControls();
   setCategory(null);
-  if (group.categories.length === 0) {
-    document.querySelector("#empresas").scrollIntoView({ behavior: "smooth" });
-  }
 }
 
 function setCategory(category) {
@@ -582,9 +603,12 @@ function setCategory(category) {
   const companies = directory.companies.filter(
     (company) => companyHasPlacement(company, selectedGroup?.name, category),
   );
-  const products = (selectedGroup?.directProducts || []).filter(
-    (product) => product.category === category,
-  );
+  const products =
+    selectedGroup?.categories.length === 0 && category === membershipCategory
+      ? getMembershipProducts()
+      : (selectedGroup?.directProducts || []).filter(
+          (product) => product.category === category,
+        );
   renderDirectoryCards(companies, products, category);
   document.querySelector("#empresas").scrollIntoView({ behavior: "smooth" });
 }

@@ -576,6 +576,8 @@ a {
 }
 
 .company-card {
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -599,11 +601,18 @@ a {
 }
 
 .company-card-media img {
-  padding: 18px;
+  position: absolute;
+  inset: 18px;
+  width: calc(100% - 36px);
+  height: calc(100% - 36px);
   object-fit: contain;
+  object-position: center;
 }
 
 .company-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   padding: 20px;
 }
 
@@ -636,6 +645,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  margin-top: auto;
   color: var(--blue-900);
   font-weight: 800;
   text-decoration: none;

@@ -21,11 +21,10 @@
     {
       "name": "Cuidados femininos",
       "image": "./assets/images/groups/group-04.webp",
-      "categories": ["Esteticista", "Manicure", "Nail Designer", "Salão de Beleza"],
+      "categories": ["Esteticista", "Manicure", "Salão de Beleza"],
       "categoryImages": {
         "Esteticista": "./assets/images/categories/category-04.webp",
         "Manicure": "./assets/images/categories/category-05.webp",
-        "Nail Designer": "./assets/images/categories/category-06.webp",
         "Salão de Beleza": "./assets/images/categories/category-07.webp"
       }
     },
@@ -83,11 +82,9 @@
     {
       "name": "Lazer",
       "image": "./assets/images/groups/group-09.webp",
-      "categories": ["Aluguel de Brinquedos", "Aluguel de Quadras", "Bartender"],
+      "categories": ["Aluguel de Brinquedos"],
       "categoryImages": {
-        "Aluguel de Brinquedos": "./assets/images/categories/category-09.webp",
-        "Aluguel de Quadras": "./assets/images/categories/category-10.webp",
-        "Bartender": "./assets/images/categories/category-11.webp"
+        "Aluguel de Brinquedos": "./assets/images/categories/category-09.webp"
       }
     },
     {
@@ -215,7 +212,7 @@
         {
           "name": "Clube de Descontos",
           "supplier": "Clube de Descontos",
-          "image": "./assets/images/products/product-09.webp",
+          "image": "./assets/images/products/product-01.webp",
           "description": "Explore ofertas e serviços exclusivos e aproveite as vantagens disponíveis para assinantes do Nextgo Saúde.",
           "button": "Ver descontos",
           "url": "https://clubecerto.com.br/acesso?utm_cc=acessodireto&ent=nextgo584"
@@ -260,7 +257,7 @@
       "url": "https://sandalhasbordadas.smallbio.com.br"
     },
     {
-      "name": "Barbearia Barak",
+      "name": "OLJ & Barbearia Barak",
       "group": "Cuidados masculinos",
       "category": "Barbearia",
       "additionalPlacements": [
@@ -271,7 +268,7 @@
       "url": "https://barbeariabarak.jareservei.com"
     },
     {
-      "name": "Fernanda Estética",
+      "name": "Fernanda Farias Esteticista Facial e Corporal",
       "group": "Cuidados femininos",
       "category": "Esteticista",
       "location": "Frutal, MG",
@@ -303,7 +300,7 @@
       "url": "https://nexhairfashion-panorama.nextgocard.com"
     },
     {
-      "name": "Vargas Barber Shop",
+      "name": "Vargas Barber Shop - Agendamento Online",
       "group": "Cuidados masculinos",
       "category": "Barbearia",
       "location": "Dourados, MS",
@@ -311,7 +308,7 @@
       "url": "https://vargasbarbershop.smallpage.com.br"
     },
     {
-      "name": "Barbearia Vargas",
+      "name": "Barbearia Vargas - Profissional Kayo",
       "group": "Cuidados masculinos",
       "category": "Barbearia",
       "location": "Dourados, MS",
