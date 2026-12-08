@@ -660,12 +660,37 @@ a {
 }
 
 .location-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
   margin: -8px 0 20px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: white;
   color: var(--muted);
   line-height: 1.5;
 }
 
 .location-status[hidden] {
+  display: none;
+}
+
+.location-status p {
+  flex: 1 1 420px;
+  margin: 0;
+}
+
+.location-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.location-actions[hidden],
+.location-retry[hidden] {
   display: none;
 }
 
@@ -1009,6 +1034,15 @@ footer {
 
   .company-card-media {
     height: 180px;
+  }
+
+  .location-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .location-actions .button {
+    flex: 1 1 auto;
   }
 
   .google-search {

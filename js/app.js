@@ -25,7 +25,13 @@ const companyCount = document.querySelector("#company-count");
 const taxonomyTitle = document.querySelector("#taxonomy-title");
 const backToGroups = document.querySelector("#back-to-groups");
 const locationStatus = document.querySelector("#location-status");
+const locationMessage = document.querySelector("#location-message");
+const locationActions = document.querySelector("#location-actions");
+const enableLocationButton = document.querySelector("#enable-location");
+const skipLocationButton = document.querySelector("#skip-location");
+const retryLocationButton = document.querySelector("#retry-location");
 const companyClickStorageKey = "guia-panorama:company-clicks:v1";
+const locationChoiceStorageKey = "guia-panorama:location-choice:v1";
 const membershipCategory = "Seja Membro";
 const brandLogo = document.querySelector(".brand-logo");
 const localityRadiusKm = 80;
@@ -79,6 +85,24 @@ function readCompanyClickCounts() {
   }
 }
 
+function readLocationChoice() {
+  try {
+    const choice = window.localStorage.getItem(locationChoiceStorageKey);
+    return choice === "allowed" || choice === "declined" ? choice : null;
+  } catch (error) {
+    console.error("Não foi possível ler a preferência de localização.", error);
+    return null;
+  }
+}
+
+function saveLocationChoice(choice) {
+  try {
+    window.localStorage.setItem(locationChoiceStorageKey, choice);
+  } catch (error) {
+    console.error("Não foi possível salvar a preferência de localização.", error);
+  }
+}
+
 function recordCompanyClick(url) {
   try {
     const counts = readCompanyClickCounts();
@@ -124,6 +148,20 @@ function getVisitorPosition() {
   });
 }
 
+async function getLocationPermissionState() {
+  if (!navigator.permissions?.query) return "unknown";
+
+  try {
+    const permission = await navigator.permissions.query({
+      name: "geolocation",
+    });
+    return permission.state;
+  } catch (error) {
+    console.warn("Não foi possível consultar a permissão de localização.", error);
+    return "unknown";
+  }
+}
+
 function distanceInKilometers(first, second) {
   const radians = (degrees) => (degrees * Math.PI) / 180;
   const latitudeDifference = radians(second.latitude - first.latitude);
@@ -141,8 +179,8 @@ function distanceInKilometers(first, second) {
 
 function getNearbyCompanies(position) {
   const visitor = {
-    latitude: position.coords.latitude,
-    longitude: position.coords.longitude,
+    latitude: Math.round(position.coords.latitude * 10) / 10,
+    longitude: Math.round(position.coords.longitude * 10) / 10,
   };
 
   return directory.companies
@@ -184,21 +222,88 @@ function getFallbackProducts() {
 
 function renderRecommendationView(view) {
   resultsTitle.textContent = view.title;
-  locationStatus.textContent = view.status;
-  locationStatus.hidden = !view.status;
+  setLocationNotice(view.status, { showRetry: view.canRetry });
   renderDirectoryCards(view.companies, view.products);
 }
 
-function showFallbackRecommendations(status) {
+function setLocationNotice(message, { showActions = false, showRetry = false } = {}) {
+  locationMessage.textContent = message;
+  locationStatus.hidden = !message;
+  locationActions.hidden = !showActions;
+  retryLocationButton.hidden = !showRetry;
+}
+
+function showFallbackRecommendations(status, canRetry = false) {
   return {
     title: "Conheça nossos Planos de Telemedicina",
     status,
     companies: [],
     products: getFallbackProducts(),
+    canRetry,
   };
 }
 
-function showInitialRecommendations() {
+function showLocationPrompt(message) {
+  resultsTitle.textContent = "Empresas próximas de você";
+  setLocationNotice(message, { showActions: true });
+  grid.replaceChildren();
+  emptyState.hidden = true;
+  resultsCount.textContent = "";
+}
+
+function requestInitialLocation() {
+  if (initialLocationRequestStarted) return;
+
+  isInitialRecommendationView = true;
+  initialLocationRequestStarted = true;
+  resultsTitle.textContent = "Encontrando empresas próximas...";
+  setLocationNotice("Solicitando permissão de localização ao navegador.");
+
+  getVisitorPosition()
+    .then(
+      (position) => {
+        const companies = getNearbyCompanies(position);
+        initialRecommendationView = companies.length
+          ? {
+              title: "Empresas próximas de você",
+              status: "Exibindo empresas cadastradas em localidades próximas à sua.",
+              companies,
+              products: [],
+            }
+          : showFallbackRecommendations(
+              "Não encontramos empresas cadastradas proximas a voce. Conheça nossos Planos de Telemedicina.",
+              true,
+            );
+        saveLocationChoice("allowed");
+      },
+      (error) => {
+        if (error.code === 1) saveLocationChoice("declined");
+        initialRecommendationView = showFallbackRecommendations(
+          "A localização não foi compartilhada ou não pôde ser determinada. Conheça nossos Planos de Telemedicina.",
+          true,
+        );
+      },
+    )
+    .then(() => {
+      initialLocationRequestStarted = false;
+      if (isInitialRecommendationView) {
+        renderRecommendationView(initialRecommendationView);
+      }
+    })
+    .catch((error) => {
+      initialLocationRequestStarted = false;
+      console.error("Não foi possível exibir as recomendações iniciais.", error);
+      initialRecommendationView = showFallbackRecommendations(
+        "A localização não foi compartilhada ou não pôde ser determinada. Conheça nossos Planos de Telemedicina.",
+        true,
+      );
+      if (isInitialRecommendationView) {
+        renderRecommendationView(initialRecommendationView);
+      }
+    });
+}
+
+async function showInitialRecommendations() {
   isInitialRecommendationView = true;
 
   const mostAccessed = getMostAccessedCompanies(directory.companies);
@@ -217,44 +322,49 @@ function showInitialRecommendations() {
     return;
   }
 
-  resultsTitle.textContent = "Encontrando empresas próximas...";
-  locationStatus.textContent =
-    "Com sua permissão, compararemos sua localização neste dispositivo com as cidades cadastradas. As coordenadas não serão armazenadas.";
-  locationStatus.hidden = false;
-  grid.replaceChildren();
-  emptyState.hidden = true;
-  resultsCount.textContent = "";
+  const choice = readLocationChoice();
+  if (choice === "declined") {
+    initialRecommendationView = showFallbackRecommendations(
+      "A localização não foi compartilhada ou não pôde ser determinada. Conheça nossos Planos de Telemedicina.",
+      true,
+    );
+    renderRecommendationView(initialRecommendationView);
+    return;
+  }
+
+  showLocationPrompt(
+    "Ative a localização para ver empresas cadastradas próximas de você. Ao tocar em “Ativar localização”, o navegador pedirá permissão. Usaremos uma posição aproximada no aparelho; as coordenadas não serão armazenadas nem enviadas pelo site.",
+  );
+  const permissionState = await getLocationPermissionState();
+  if (
+    !isInitialRecommendationView ||
+    readLocationChoice() === "declined"
+  ) {
+    return;
+  }
+
+  if (permissionState === "granted") {
+    saveLocationChoice("allowed");
+    requestInitialLocation();
+    return;
+  }
+
+  if (permissionState === "denied") {
+    saveLocationChoice("declined");
+    initialRecommendationView = showFallbackRecommendations(
+      "A localização não foi compartilhada ou não pôde ser determinada. Conheça nossos Planos de Telemedicina.",
+      true,
+    );
+    renderRecommendationView(initialRecommendationView);
+    return;
+  }
 
   if (initialLocationRequestStarted) return;
-  initialLocationRequestStarted = true;
-
-  getVisitorPosition()
-    .then((position) => {
-      const companies = getNearbyCompanies(position);
-      initialRecommendationView = companies.length
-        ? {
-            title: "Empresas próximas de você",
-            status: "Exibindo empresas cadastradas em localidades próximas à sua.",
-            companies,
-            products: [],
-          }
-        : showFallbackRecommendations(
-            "Não encontramos empresas cadastradas proximas a voce. Conheça nossos Planos de Telemedicina.",
-          );
-    })
-    .catch(() => {
-      initialRecommendationView = showFallbackRecommendations(
-        "A localização não foi compartilhada ou não pôde ser determinada. Conheça nossos Planos de Telemedicina.",
-      );
-    })
-    .then(() => {
-      if (isInitialRecommendationView) {
-        renderRecommendationView(initialRecommendationView);
-      }
-    })
-    .catch((error) => {
-      console.error("Não foi possível exibir as recomendações iniciais.", error);
-    });
+  showLocationPrompt(
+    choice === "allowed"
+      ? "Para atualizar as empresas próximas, ative novamente a localização. Ao tocar em “Ativar localização”, o navegador pedirá permissão. Usaremos uma posição aproximada no aparelho; as coordenadas não serão armazenadas nem enviadas pelo site."
+      : "Ative a localização para ver empresas cadastradas próximas de você. Ao tocar em “Ativar localização”, o navegador pedirá permissão. Usaremos uma posição aproximada no aparelho; as coordenadas não serão armazenadas nem enviadas pelo site.",
+  );
 }
 
 function updateGroupScrollControls() {
@@ -651,6 +761,17 @@ async function start() {
 
   categoryScrollPrevious.addEventListener("click", () => scrollCategories(-1));
   categoryScrollNext.addEventListener("click", () => scrollCategories(1));
+  enableLocationButton.addEventListener("click", requestInitialLocation);
+  retryLocationButton.addEventListener("click", requestInitialLocation);
+  skipLocationButton.addEventListener("click", () => {
+    isInitialRecommendationView = true;
+    saveLocationChoice("declined");
+    initialRecommendationView = showFallbackRecommendations(
+      "A localização não foi compartilhada ou não pôde ser determinada. Conheça nossos Planos de Telemedicina.",
+      true,
+    );
+    renderRecommendationView(initialRecommendationView);
+  });
 
   backToGroups.addEventListener("click", () => {
     selectedGroup = null;

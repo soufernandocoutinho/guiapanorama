@@ -219,13 +219,37 @@
               <span class="results-count" id="results-count"></span>
             </div>
           </div>
-          <p
+          <div
             class="location-status"
             id="location-status"
-            role="status"
-            aria-live="polite"
             hidden
-          ></p>
+          >
+            <p id="location-message" role="status" aria-live="polite"></p>
+            <div class="location-actions" id="location-actions" hidden>
+              <button
+                class="button button-small"
+                id="enable-location"
+                type="button"
+              >
+                Ativar localização
+              </button>
+              <button
+                class="text-button"
+                id="skip-location"
+                type="button"
+              >
+                Agora não
+              </button>
+            </div>
+            <button
+              class="text-button location-retry"
+              id="retry-location"
+              type="button"
+              hidden
+            >
+              Tentar novamente
+            </button>
+          </div>
           <div class="company-grid" id="company-grid"></div>
           <p class="empty-state" id="empty-state" hidden>
             Nenhum anunciante ou oferta encontrada. Tente outra busca ou categoria.
