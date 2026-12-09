@@ -13,7 +13,9 @@ const groupResultsPrevious = document.querySelector("#group-results-prev");
 const groupResultsNext = document.querySelector("#group-results-next");
 const groupDetail = document.querySelector("#group-detail");
 const categoryList = document.querySelector("#category-list");
-const categoryScrollControls = document.querySelector("#category-scroll-controls");
+const categoryScrollControls = document.querySelector(
+  "#category-scroll-controls",
+);
 const categoryScrollPrevious = document.querySelector("#category-scroll-prev");
 const categoryScrollNext = document.querySelector("#category-scroll-next");
 const emptyState = document.querySelector("#empty-state");
@@ -27,7 +29,9 @@ const backToGroups = document.querySelector("#back-to-groups");
 const locationDialog = document.querySelector("#location-dialog");
 const locationStatus = document.querySelector("#location-status");
 const locationMessage = document.querySelector("#location-message");
-const locationPromptMessage = document.querySelector("#location-prompt-message");
+const locationPromptMessage = document.querySelector(
+  "#location-prompt-message",
+);
 const enableLocationButton = document.querySelector("#enable-location");
 const skipLocationButton = document.querySelector("#skip-location");
 const retryLocationButton = document.querySelector("#retry-location");
@@ -76,12 +80,17 @@ function readCompanyClickCounts() {
 
     const counts = JSON.parse(savedCounts);
     if (!counts || typeof counts !== "object" || Array.isArray(counts)) {
-      throw new TypeError("O histórico de acessos às empresas tem um formato inválido.");
+      throw new TypeError(
+        "O histórico de acessos às empresas tem um formato inválido.",
+      );
     }
 
     return counts;
   } catch (error) {
-    console.error("Não foi possível ler o histórico de acessos às empresas.", error);
+    console.error(
+      "Não foi possível ler o histórico de acessos às empresas.",
+      error,
+    );
     return {};
   }
 }
@@ -100,16 +109,18 @@ function saveLocationChoice(choice) {
   try {
     window.localStorage.setItem(locationChoiceStorageKey, choice);
   } catch (error) {
-    console.error("Não foi possível salvar a preferência de localização.", error);
+    console.error(
+      "Não foi possível salvar a preferência de localização.",
+      error,
+    );
   }
 }
 
 function recordCompanyClick(url) {
   try {
     const counts = readCompanyClickCounts();
-    const currentCount = Number.isSafeInteger(counts[url]) && counts[url] > 0
-      ? counts[url]
-      : 0;
+    const currentCount =
+      Number.isSafeInteger(counts[url]) && counts[url] > 0 ? counts[url] : 0;
     counts[url] = Math.min(currentCount + 1, Number.MAX_SAFE_INTEGER);
     window.localStorage.setItem(companyClickStorageKey, JSON.stringify(counts));
   } catch (error) {
@@ -124,12 +135,16 @@ function getMostAccessedCompanies(companies) {
     .map((company, index) => ({
       company,
       index,
-      count: Number.isSafeInteger(counts[company.url]) && counts[company.url] > 0
-        ? counts[company.url]
-        : 0,
+      count:
+        Number.isSafeInteger(counts[company.url]) && counts[company.url] > 0
+          ? counts[company.url]
+          : 0,
     }))
     .filter(({ count }) => count > 0)
-    .sort((first, second) => second.count - first.count || first.index - second.index)
+    .sort(
+      (first, second) =>
+        second.count - first.count || first.index - second.index,
+    )
     .slice(0, 3)
     .map(({ company }) => company);
 }
@@ -158,7 +173,10 @@ async function getLocationPermissionState() {
     });
     return permission.state;
   } catch (error) {
-    console.warn("Não foi possível consultar a permissão de localização.", error);
+    console.warn(
+      "Não foi possível consultar a permissão de localização.",
+      error,
+    );
     return "unknown";
   }
 }
@@ -204,7 +222,9 @@ function getNearbyCompanies(position) {
 }
 
 function getFallbackProducts() {
-  const products = directory.groups.flatMap((group) => group.directProducts || []);
+  const products = directory.groups.flatMap(
+    (group) => group.directProducts || [],
+  );
   const nextGoHealthProducts = products.filter(
     (product) => product.supplier === "NextGo Saúde",
   );
@@ -221,7 +241,10 @@ function getFallbackProducts() {
   return [...nextGoHealthProducts.slice(0, 2), discountClub];
 }
 
-function renderRecommendationView(view, { scrollToRecommendation = false } = {}) {
+function renderRecommendationView(
+  view,
+  { scrollToRecommendation = false } = {},
+) {
   resultsTitle.textContent = view.title;
   setLocationNotice(view.status, { showRetry: view.canRetry });
   renderDirectoryCards(view.companies, view.products);
@@ -295,7 +318,8 @@ function requestInitialLocation() {
         initialRecommendationView = companies.length
           ? {
               title: "Empresas próximas de você",
-              status: "Exibindo empresas cadastradas em localidades próximas à sua.",
+              status:
+                "Exibindo empresas cadastradas em localidades próximas à sua.",
               companies,
               products: [],
             }
@@ -323,7 +347,10 @@ function requestInitialLocation() {
     })
     .catch((error) => {
       initialLocationRequestStarted = false;
-      console.error("Não foi possível exibir as recomendações iniciais.", error);
+      console.error(
+        "Não foi possível exibir as recomendações iniciais.",
+        error,
+      );
       initialRecommendationView = showFallbackRecommendations(
         "A localização não foi compartilhada ou não pôde ser determinada. Conheça nossos Planos de Telemedicina.",
         true,
@@ -370,10 +397,7 @@ async function showInitialRecommendations() {
   if (initialLocationRequestStarted) return;
 
   const permissionState = await getLocationPermissionState();
-  if (
-    !isInitialRecommendationView ||
-    readLocationChoice() === "declined"
-  ) {
+  if (!isInitialRecommendationView || readLocationChoice() === "declined") {
     return;
   }
 
@@ -468,7 +492,8 @@ function navigateGroups(direction) {
   if (currentIndex === -1 || directory.groups.length < 2) return;
 
   const nextIndex =
-    (currentIndex + direction + directory.groups.length) % directory.groups.length;
+    (currentIndex + direction + directory.groups.length) %
+    directory.groups.length;
   selectGroup(directory.groups[nextIndex]);
 }
 
@@ -527,7 +552,9 @@ function getMembershipProducts() {
     ) || [];
 
   if (!products.length) {
-    throw new Error("Não foi encontrada uma oferta cadastrada para Seja Membro.");
+    throw new Error(
+      "Não foi encontrada uma oferta cadastrada para Seja Membro.",
+    );
   }
 
   return products;
@@ -631,9 +658,7 @@ function renderDirectoryCards(companies, products = [], categoryName = null) {
 
   emptyState.hidden = total > 0;
   companies.forEach((company) => {
-    grid.append(
-      createCompanyCard(company, categoryName || company.category),
-    );
+    grid.append(createCompanyCard(company, categoryName || company.category));
   });
   products.forEach((product) => {
     grid.append(createDirectProductCard(product));
@@ -650,8 +675,8 @@ function renderGroups() {
   groupGrid.replaceChildren();
 
   directory.groups.forEach((group) => {
-    const count = directory.companies.filter(
-      (company) => companyHasPlacement(company, group.name),
+    const count = directory.companies.filter((company) =>
+      companyHasPlacement(company, group.name),
     ).length;
     const productCount = (group.directProducts || []).length;
     const button = document.createElement("button");
@@ -745,8 +770,8 @@ function setCategory(category) {
   }
 
   resultsTitle.textContent = category;
-  const companies = directory.companies.filter(
-    (company) => companyHasPlacement(company, selectedGroup?.name, category),
+  const companies = directory.companies.filter((company) =>
+    companyHasPlacement(company, selectedGroup?.name, category),
   );
   const products =
     selectedGroup?.categories.length === 0 && category === membershipCategory
@@ -771,7 +796,9 @@ async function start() {
   groupGrid.addEventListener("click", (event) => {
     const button = event.target.closest("[data-group]");
     if (!button) return;
-    const group = directory.groups.find((item) => item.name === button.dataset.group);
+    const group = directory.groups.find(
+      (item) => item.name === button.dataset.group,
+    );
     if (group) selectGroup(group);
   });
 
@@ -848,8 +875,9 @@ async function start() {
   });
 
   initLeadForm();
-  document.querySelector("#current-year").textContent =
-    String(new Date().getFullYear());
+  document.querySelector("#current-year").textContent = String(
+    new Date().getFullYear(),
+  );
   showInitialRecommendations();
 }
 

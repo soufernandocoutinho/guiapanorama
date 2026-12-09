@@ -11,11 +11,7 @@ export function initSearch({ companies, onResults }) {
     }
 
     const results = companies.filter((company) => {
-      const searchable = [
-        company.name,
-        company.location,
-        company.category,
-      ]
+      const searchable = [company.name, company.location, company.category]
         .join(" ")
         .toLocaleLowerCase("pt-BR");
 

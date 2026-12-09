@@ -4,19 +4,25 @@
       "name": "Alimentação",
       "image": "./assets/images/groups/group-01.webp",
       "categories": ["Restaurantes"],
-      "categoryImages": { "Restaurantes": "./assets/images/categories/category-01.webp" }
+      "categoryImages": {
+        "Restaurantes": "./assets/images/categories/category-01.webp"
+      }
     },
     {
       "name": "Artesanatos",
       "image": "./assets/images/groups/group-02.webp",
       "categories": ["Acessórios artesanais"],
-      "categoryImages": { "Acessórios artesanais": "./assets/images/categories/category-02.webp" }
+      "categoryImages": {
+        "Acessórios artesanais": "./assets/images/categories/category-02.webp"
+      }
     },
     {
       "name": "Automóveis",
       "image": "./assets/images/groups/group-03.webp",
       "categories": ["Estética Automotiva"],
-      "categoryImages": { "Estética Automotiva": "./assets/images/categories/category-03.webp" }
+      "categoryImages": {
+        "Estética Automotiva": "./assets/images/categories/category-03.webp"
+      }
     },
     {
       "name": "Cuidados femininos",
@@ -32,7 +38,9 @@
       "name": "Cuidados masculinos",
       "image": "./assets/images/groups/group-05.webp",
       "categories": ["Barbearia"],
-      "categoryImages": { "Barbearia": "./assets/images/categories/category-08.webp" }
+      "categoryImages": {
+        "Barbearia": "./assets/images/categories/category-08.webp"
+      }
     },
     {
       "name": "Educação",
@@ -144,7 +152,9 @@
       "name": "Vestuário",
       "image": "./assets/images/groups/group-13.webp",
       "categories": ["Costureira"],
-      "categoryImages": { "Costureira": "./assets/images/categories/category-16.webp" }
+      "categoryImages": {
+        "Costureira": "./assets/images/categories/category-16.webp"
+      }
     },
     {
       "name": "Assinatura",

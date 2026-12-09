@@ -4,7 +4,9 @@ export async function loadDirectory() {
   });
 
   if (!response.ok) {
-    throw new Error(`Não foi possível carregar o diretório: ${response.status}`);
+    throw new Error(
+      `Não foi possível carregar o diretório: ${response.status}`,
+    );
   }
 
   const directory = await response.json();
