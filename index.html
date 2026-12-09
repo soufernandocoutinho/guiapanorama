@@ -225,22 +225,6 @@
             hidden
           >
             <p id="location-message" role="status" aria-live="polite"></p>
-            <div class="location-actions" id="location-actions" hidden>
-              <button
-                class="button button-small"
-                id="enable-location"
-                type="button"
-              >
-                Ativar localização
-              </button>
-              <button
-                class="text-button"
-                id="skip-location"
-                type="button"
-              >
-                Agora não
-              </button>
-            </div>
             <button
               class="text-button location-retry"
               id="retry-location"
@@ -335,6 +319,31 @@
         </div>
       </section>
     </main>
+
+    <dialog
+      class="location-dialog"
+      id="location-dialog"
+      aria-labelledby="location-dialog-title"
+      aria-describedby="location-prompt-message"
+    >
+      <div class="location-dialog-content">
+        <span class="eyebrow">Sua privacidade importa</span>
+        <h2 id="location-dialog-title">Encontre empresas próximas de você</h2>
+        <p id="location-prompt-message"></p>
+        <div class="location-actions">
+          <button
+            class="button button-small"
+            id="enable-location"
+            type="button"
+          >
+            Ativar localização
+          </button>
+          <button class="text-button" id="skip-location" type="button">
+            Agora não
+          </button>
+        </div>
+      </div>
+    </dialog>
 
     <footer>
       <div class="container footer-inner">

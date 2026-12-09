@@ -24,9 +24,10 @@ const resultsCount = document.querySelector("#results-count");
 const companyCount = document.querySelector("#company-count");
 const taxonomyTitle = document.querySelector("#taxonomy-title");
 const backToGroups = document.querySelector("#back-to-groups");
+const locationDialog = document.querySelector("#location-dialog");
 const locationStatus = document.querySelector("#location-status");
 const locationMessage = document.querySelector("#location-message");
-const locationActions = document.querySelector("#location-actions");
+const locationPromptMessage = document.querySelector("#location-prompt-message");
 const enableLocationButton = document.querySelector("#enable-location");
 const skipLocationButton = document.querySelector("#skip-location");
 const retryLocationButton = document.querySelector("#retry-location");
@@ -220,16 +221,23 @@ function getFallbackProducts() {
   return [...nextGoHealthProducts.slice(0, 2), discountClub];
 }
 
-function renderRecommendationView(view) {
+function renderRecommendationView(view, { scrollToRecommendation = false } = {}) {
   resultsTitle.textContent = view.title;
   setLocationNotice(view.status, { showRetry: view.canRetry });
   renderDirectoryCards(view.companies, view.products);
+  toggleGoogleSearch(view.showGoogleSearch);
+
+  if (scrollToRecommendation) {
+    const target = view.companies.length
+      ? document.querySelector("#categorias")
+      : googleSearchPanel;
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 }
 
-function setLocationNotice(message, { showActions = false, showRetry = false } = {}) {
+function setLocationNotice(message, { showRetry = false } = {}) {
   locationMessage.textContent = message;
   locationStatus.hidden = !message;
-  locationActions.hidden = !showActions;
   retryLocationButton.hidden = !showRetry;
 }
 
@@ -240,20 +248,41 @@ function showFallbackRecommendations(status, canRetry = false) {
     companies: [],
     products: getFallbackProducts(),
     canRetry,
+    showGoogleSearch: true,
   };
 }
 
 function showLocationPrompt(message) {
   resultsTitle.textContent = "Empresas próximas de você";
-  setLocationNotice(message, { showActions: true });
+  setLocationNotice("");
+  locationPromptMessage.textContent = message;
   grid.replaceChildren();
   emptyState.hidden = true;
   resultsCount.textContent = "";
+  if (!locationDialog.open) locationDialog.showModal();
+}
+
+function closeLocationPrompt() {
+  if (locationDialog.open) locationDialog.close();
+}
+
+function declineLocationPrompt() {
+  closeLocationPrompt();
+  isInitialRecommendationView = true;
+  saveLocationChoice("declined");
+  initialRecommendationView = showFallbackRecommendations(
+    "A localização não foi compartilhada ou não pôde ser determinada. Conheça nossos Planos de Telemedicina.",
+    true,
+  );
+  renderRecommendationView(initialRecommendationView, {
+    scrollToRecommendation: true,
+  });
 }
 
 function requestInitialLocation() {
   if (initialLocationRequestStarted) return;
 
+  closeLocationPrompt();
   isInitialRecommendationView = true;
   initialLocationRequestStarted = true;
   resultsTitle.textContent = "Encontrando empresas próximas...";
@@ -287,7 +316,9 @@ function requestInitialLocation() {
     .then(() => {
       initialLocationRequestStarted = false;
       if (isInitialRecommendationView) {
-        renderRecommendationView(initialRecommendationView);
+        renderRecommendationView(initialRecommendationView, {
+          scrollToRecommendation: true,
+        });
       }
     })
     .catch((error) => {
@@ -298,7 +329,9 @@ function requestInitialLocation() {
         true,
       );
       if (isInitialRecommendationView) {
-        renderRecommendationView(initialRecommendationView);
+        renderRecommendationView(initialRecommendationView, {
+          scrollToRecommendation: true,
+        });
       }
     });
 }
@@ -328,13 +361,14 @@ async function showInitialRecommendations() {
       "A localização não foi compartilhada ou não pôde ser determinada. Conheça nossos Planos de Telemedicina.",
       true,
     );
-    renderRecommendationView(initialRecommendationView);
+    renderRecommendationView(initialRecommendationView, {
+      scrollToRecommendation: true,
+    });
     return;
   }
 
-  showLocationPrompt(
-    "Ative a localização para ver empresas cadastradas próximas de você. Ao tocar em “Ativar localização”, o navegador pedirá permissão. Usaremos uma posição aproximada no aparelho; as coordenadas não serão armazenadas nem enviadas pelo site.",
-  );
+  if (initialLocationRequestStarted) return;
+
   const permissionState = await getLocationPermissionState();
   if (
     !isInitialRecommendationView ||
@@ -355,11 +389,12 @@ async function showInitialRecommendations() {
       "A localização não foi compartilhada ou não pôde ser determinada. Conheça nossos Planos de Telemedicina.",
       true,
     );
-    renderRecommendationView(initialRecommendationView);
+    renderRecommendationView(initialRecommendationView, {
+      scrollToRecommendation: true,
+    });
     return;
   }
 
-  if (initialLocationRequestStarted) return;
   showLocationPrompt(
     choice === "allowed"
       ? "Para atualizar as empresas próximas, ative novamente a localização. Ao tocar em “Ativar localização”, o navegador pedirá permissão. Usaremos uma posição aproximada no aparelho; as coordenadas não serão armazenadas nem enviadas pelo site."
@@ -763,14 +798,10 @@ async function start() {
   categoryScrollNext.addEventListener("click", () => scrollCategories(1));
   enableLocationButton.addEventListener("click", requestInitialLocation);
   retryLocationButton.addEventListener("click", requestInitialLocation);
-  skipLocationButton.addEventListener("click", () => {
-    isInitialRecommendationView = true;
-    saveLocationChoice("declined");
-    initialRecommendationView = showFallbackRecommendations(
-      "A localização não foi compartilhada ou não pôde ser determinada. Conheça nossos Planos de Telemedicina.",
-      true,
-    );
-    renderRecommendationView(initialRecommendationView);
+  skipLocationButton.addEventListener("click", declineLocationPrompt);
+  locationDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    declineLocationPrompt();
   });
 
   backToGroups.addEventListener("click", () => {
@@ -802,6 +833,13 @@ async function start() {
       renderDirectoryCards(companies);
       toggleGoogleSearch(Boolean(query && companies.length === 0), query);
       renderGroups();
+
+      if (query) {
+        const target = companies.length
+          ? document.querySelector("#empresas")
+          : googleSearchPanel;
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     },
   });
 
