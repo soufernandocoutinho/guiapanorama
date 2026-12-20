@@ -845,7 +845,7 @@ async function start() {
 
   initSearch({
     companies: directory.companies,
-    onResults(companies, query) {
+    onResults(companies, query, scrollToResults) {
       isInitialRecommendationView = false;
       locationStatus.hidden = true;
       selectedGroup = null;
@@ -861,7 +861,7 @@ async function start() {
       toggleGoogleSearch(Boolean(query && companies.length === 0), query);
       renderGroups();
 
-      if (query) {
+      if (query && scrollToResults) {
         const target = companies.length
           ? document.querySelector("#empresas")
           : googleSearchPanel;

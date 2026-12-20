@@ -454,7 +454,7 @@ a {
 
 .category-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -558,7 +558,7 @@ a {
 .group-card {
   position: relative;
   display: block;
-  flex: 0 0 calc((100% - 56px) / 5);
+  flex: 0 0 calc((100% - 42px) / 4);
   min-width: 0;
   aspect-ratio: 16 / 9;
   padding: 0;
@@ -922,11 +922,11 @@ footer {
   }
 
   .group-card {
-    flex-basis: calc((100% - 28px) / 3);
+    flex-basis: calc((100% - 14px) / 2);
   }
 
   .category-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .lead-grid {
@@ -1068,7 +1068,7 @@ footer {
   }
 
   .group-card {
-    flex-basis: calc((100% - 10px) / 2);
+    flex-basis: 86%;
   }
 
   .category-list {
@@ -1086,7 +1086,7 @@ footer {
   }
 
   .category-button {
-    flex: 0 0 86%;
+    flex: 0 0 calc((100% - 12px) / 2);
     scroll-snap-align: start;
   }
 

@@ -107,7 +107,7 @@
     {
       "name": "Saúde e bem-estar",
       "image": "./assets/images/groups/group-11.webp",
-      "categories": ["Ritbox", "Telemedicina"],
+      "categories": ["Ritbox", "Telemedicina", "Treino Personalizado"],
       "categoryImages": {
         "Ritbox": "./assets/images/categories/category-14.webp",
         "Telemedicina": "./assets/images/categories/category-15.webp"
@@ -239,7 +239,8 @@
     "Dourados, MS": { "latitude": -22.2231, "longitude": -54.812 },
     "Gurupi, TO": { "latitude": -11.7292, "longitude": -49.0686 },
     "Passo Fundo, RS": { "latitude": -28.2628, "longitude": -52.4068 },
-    "Araçuaí, MG": { "latitude": -16.8525, "longitude": -42.0636 }
+    "Araçuaí, MG": { "latitude": -16.8525, "longitude": -42.0636 },
+    "Ribeirão Preto, SP": { "latitude": -21.1775, "longitude": -47.8103 }
   },
   "companies": [
     {
@@ -372,6 +373,13 @@
       "location": "Panorama, SP",
       "image": "./assets/images/companies/company-16.webp",
       "url": "https://cidacostureira.smallbio.com.br"
+    },
+    {
+      "name": "Studio Juliana Alves",
+      "group": "Saúde e bem-estar",
+      "category": "Treino Personalizado",
+      "location": "Ribeirão Preto, SP",
+      "url": "https://studiojulianaalves.smallbio.com.br"
     }
   ]
 }
